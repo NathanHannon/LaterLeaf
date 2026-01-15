@@ -54,6 +54,19 @@
                 inset: 0;
                 z-index: -1;
             }
+
+            .pro-badge {
+                display: inline-block;
+                background: linear-gradient(135deg, var(--brand-green) 0%, #9333ea 100%);
+                color: white;
+                font-size: 0.7rem;
+                padding: 0.15rem 0.5rem;
+                border-radius: 12px;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                box-shadow: 0 2px 4px rgba(34, 197, 94, 0.2);
+            }
         </style>
 
         <script>
@@ -82,7 +95,7 @@
                     <div
                         class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/5 border border-white/10 shadow-[0_0_30px_rgba(34,197,94,0.1)] mb-4">
                         <img src="assets/icon-transparent.png" alt="LaterLeaf Brand Icon"
-                            class="w-8 h-8 object-contain">
+                            class="w-12 h-12 object-contain">
                     </div>
 
                     <h1 class="font-serif text-5xl md:text-7xl text-white tracking-tight">
@@ -90,10 +103,11 @@
                     </h1>
 
                     <p class="text-lg md:text-xl text-gray-400 font-light leading-relaxed max-w-sm mx-auto">
-                        Turn your browser tabs into a <span class="text-green-400/80">synthesized library</span>.
+                        Save links. <span class="text-green-400">Get AI summaries.</span> Listen on the go <span
+                            class="pro-badge align-middle ml-1">PRO</span>
                     </p>
-                    <p class="text-sm text-gray-600 font-mono mt-2">
-                        AI-Powered Read-It-Later Service
+                    <p class="text-sm text-gray-400 font-mono mt-2">
+                        The read-it-later app that helps you actually finish your queue.
                     </p>
                 </div>
 
