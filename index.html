@@ -34,22 +34,38 @@
             href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap"
             rel="stylesheet">
 
-        <script src="https://cdn.tailwindcss.com"></script>
-
         <style>
             :root {
                 --bg-dark: #111827;
                 --brand-green: #22c55e;
+                --brand-green-light: #4ade80;
+            }
+
+            *, *::before, *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
             }
 
             body {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                position: relative;
                 background-color: var(--bg-dark);
                 color: #e5e7eb;
-                font-family: 'Instrument Sans', sans-serif;
+                font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
                 overflow-x: hidden;
+                -webkit-font-smoothing: antialiased;
             }
 
-            /* The "Arc" Grainy Texture */
+            ::selection {
+                background-color: rgba(34, 197, 94, 0.3);
+                color: #bbf7d0;
+            }
+
+            /* Subtle Grainy Texture */
             .grainy-overlay::before {
                 content: "";
                 position: fixed;
@@ -62,7 +78,6 @@
                 background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
             }
 
-            /* Subtle Mesh Gradient Animation */
             .mesh-gradient {
                 background: radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.15), transparent 50%),
                     radial-gradient(circle at 80% 20%, rgba(17, 24, 39, 1), transparent 30%);
@@ -71,83 +86,211 @@
                 z-index: -1;
             }
 
-            .pro-badge {
-                display: inline-block;
-                background: linear-gradient(135deg, var(--brand-green) 0%, #9333ea 100%);
-                color: white;
-                font-size: 0.7rem;
-                padding: 0.15rem 0.5rem;
-                border-radius: 12px;
-                font-weight: 700;
-                text-transform: uppercase;
-                letter-spacing: 0.5px;
-                box-shadow: 0 2px 4px rgba(34, 197, 94, 0.2);
+            .hero-main {
+                flex-grow: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1.5rem;
             }
-        </style>
 
-        <script>
-            tailwind.config = {
-                theme: {
-                    extend: {
-                        fontFamily: {
-                            sans: ['Instrument Sans', 'sans-serif'],
-                            serif: ['Instrument Serif', 'serif'],
-                        }
-                    }
+            .hero-inner {
+                max-width: 36rem;
+                width: 100%;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .hero-brand {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+
+            .icon-tile {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 4rem;
+                height: 4rem;
+                border-radius: 1rem;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 0 30px rgba(34, 197, 94, 0.12);
+                margin-bottom: 0.5rem;
+            }
+
+            .icon-tile img {
+                width: 2.75rem;
+                height: 2.75rem;
+                object-fit: contain;
+                display: block;
+            }
+
+            .wordmark {
+                font-family: 'Instrument Serif', Georgia, serif;
+                font-size: 3rem;
+                font-weight: 400;
+                color: #ffffff;
+                letter-spacing: -0.025em;
+                line-height: 1;
+            }
+
+            .wordmark sup {
+                font-size: 1.25rem;
+                color: #6b7280;
+                vertical-align: super;
+                margin-left: 0.25rem;
+            }
+
+            .tagline {
+                font-size: 1.125rem;
+                color: #9ca3af;
+                font-weight: 300;
+                line-height: 1.6;
+                max-width: 24rem;
+                margin: 0 auto;
+            }
+
+            .features {
+                font-size: 0.875rem;
+                color: #9ca3af;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            }
+
+            .features .accent {
+                color: var(--brand-green-light);
+            }
+
+            .contact-wrap {
+                padding-top: 1rem;
+            }
+
+            .contact-link {
+                color: #9ca3af;
+                text-decoration: none;
+                font-size: 0.875rem;
+                border-bottom: 1px solid #374151;
+                padding-bottom: 0.25rem;
+                transition: color 0.15s ease, border-color 0.15s ease;
+            }
+
+            .contact-link:hover {
+                color: #ffffff;
+                border-bottom-color: #ffffff;
+            }
+
+            .site-footer {
+                width: 100%;
+                padding: 2rem;
+                text-align: center;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+                background: rgba(17, 24, 39, 0.5);
+                backdrop-filter: blur(4px);
+            }
+
+            .footer-inner {
+                font-size: 0.75rem;
+                color: #4b5563;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+                max-width: 56rem;
+                margin: 0 auto;
+                gap: 1rem;
+            }
+
+            .footer-links {
+                display: flex;
+                align-items: center;
+                gap: 1.5rem;
+            }
+
+            .footer-links a {
+                color: inherit;
+                text-decoration: none;
+                transition: color 0.15s ease;
+            }
+
+            .footer-links a:hover {
+                color: #9ca3af;
+            }
+
+            .footer-divider {
+                color: #374151;
+            }
+
+            .footer-origin {
+                color: rgba(20, 83, 45, 0.65);
+            }
+
+            @media (min-width: 768px) {
+                .wordmark {
+                    font-size: 4.5rem;
+                }
+
+                .wordmark sup {
+                    font-size: 1.875rem;
+                }
+
+                .tagline {
+                    font-size: 1.25rem;
+                }
+
+                .footer-inner {
+                    flex-direction: row;
                 }
             }
-        </script>
+        </style>
     </head>
 
-    <body
-        class="grainy-overlay min-h-screen flex flex-col justify-between relative selection:bg-green-500/30 selection:text-green-200">
+    <body class="grainy-overlay">
 
         <div class="mesh-gradient"></div>
 
-        <main class="flex-grow flex items-center justify-center p-6">
-            <div class="max-w-xl w-full space-y-12 text-center">
+        <main class="hero-main">
+            <div class="hero-inner">
 
-                <div class="space-y-6">
-                    <div
-                        class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/5 border border-white/10 shadow-[0_0_30px_rgba(34,197,94,0.1)] mb-4">
-                        <img src="assets/logo.svg" alt="LaterLeaf Brand Icon"
-                            class="w-11 h-11 object-contain">
+                <div class="hero-brand">
+                    <div class="icon-tile">
+                        <img src="assets/logo.svg" alt="LaterLeaf Brand Icon">
                     </div>
 
-                    <h1 class="font-serif text-5xl md:text-7xl text-white tracking-tight">
-                        LaterLeaf<sup class="text-xl md:text-3xl text-gray-500 -top-6 ml-1">TM</sup>
+                    <h1 class="wordmark">
+                        LaterLeaf<sup>TM</sup>
                     </h1>
 
-                    <p class="text-lg md:text-xl text-gray-400 font-light leading-relaxed max-w-sm mx-auto">
+                    <p class="tagline">
                         Save it now. Finish it later.
                     </p>
-                    <p class="text-sm text-gray-400 font-mono mt-2">
-                        Save links. <span class="text-green-400">Get AI summaries.</span> Listen on the go.
+                    <p class="features">
+                        Save links. <span class="accent">Get AI summaries.</span> Listen on the go.
                     </p>
                 </div>
 
-                <div class="space-y-8">
-                    <div class="pt-4">
-                        <a href="mailto:hello@laterleaf.com"
-                            class="text-gray-400 hover:text-white transition text-sm border-b border-gray-700 hover:border-white pb-1">
-                            Contact the Developer
-                        </a>
-                    </div>
+                <div class="contact-wrap">
+                    <a href="mailto:hello@laterleaf.com" class="contact-link">
+                        Contact the Developer
+                    </a>
                 </div>
 
             </div>
         </main>
 
-        <footer class="w-full p-8 text-center border-t border-white/5 bg-[#111827]/50 backdrop-blur-sm">
-            <div
-                class="text-xs text-gray-600 font-mono flex flex-col md:flex-row justify-between items-center max-w-4xl mx-auto gap-4">
+        <footer class="site-footer">
+            <div class="footer-inner">
                 <span>&copy; 2026 LaterLeaf. All Rights Reserved.</span>
 
-                <div class="flex gap-6">
-                    <a href="#" class="hover:text-gray-400 transition">Privacy</a>
-                    <a href="#" class="hover:text-gray-400 transition">Terms</a>
-                    <span class="text-gray-700">|</span>
-                    <span class="text-green-900/50">EST. 2026 • CANADA</span>
+                <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <span class="footer-divider">|</span>
+                    <span class="footer-origin">EST. 2026 • CANADA</span>
                 </div>
             </div>
         </footer>
