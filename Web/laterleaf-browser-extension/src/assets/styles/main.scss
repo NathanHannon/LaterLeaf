@@ -1,0 +1,231 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+
+  /* Light Theme Variables (Default) */
+  --bg-color: #ffffff;
+  --text-color: #1f2937;
+  --text-secondary: #6b7280;
+  --border-color: #e5e7eb;
+  --primary-color: #2563eb;
+  --primary-hover: #1d4ed8;
+  --success-color: #059669;
+  --error-color: #dc2626;
+  --card-bg: #f9fafb;
+  --button-secondary-bg: #f3f4f6;
+  --button-secondary-border: #d1d5db;
+  --button-secondary-text: #374151;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* LaterLeaf Appearance Modes */
+[data-appearance='light'] {
+  --bg-color: #ffffff;
+  --text-color: #0f766e;
+  --text-secondary: #4b5563;
+  --border-color: #e5e7eb;
+  --primary-color: #22c55e;
+  --primary-hover: #16a34a;
+  --success-color: #059669;
+  --error-color: #dc2626;
+  --card-bg: #ffffff;
+  --button-secondary-bg: #f3f4f6;
+  --button-secondary-border: #d1d5db;
+  --button-secondary-text: #374151;
+}
+
+[data-appearance='dark'] {
+  --bg-color: #111827;
+  --text-color: #ffffff;
+  --text-secondary: #9ca3af;
+  --border-color: #374151;
+  --primary-color: #22c55e;
+  --primary-hover: #16a34a;
+  --success-color: #34d399;
+  --error-color: #f87171;
+  --card-bg: #1f2937;
+  --button-secondary-bg: #374151;
+  --button-secondary-border: #4b5563;
+  --button-secondary-text: #e5e7eb;
+}
+
+/* LaterLeaf Themes */
+[data-theme='cherry-blossom'] {
+  --primary-color: #ff9fb2;
+  --primary-hover: #ff7f96;
+
+  &[data-appearance="light"] {
+      --bg-color: #fff5f7;
+      --text-color: #3b2f2f;
+      --text-secondary: #7a6b6b;
+      --border-color: #f7d9df;
+  }
+
+  &[data-appearance="dark"] {
+      --bg-color: #261417;
+      --card-bg: #351d21;
+      --border-color: #4d2f33;
+      --text-color: #ffd1dc;
+      --text-secondary: #cea5ae;
+  }
+}
+
+[data-theme='midnight-ocean'] {
+  --primary-color: #06b6d4;
+  --primary-hover: #0891b2;
+
+  &[data-appearance="light"] {
+      --bg-color: #eff6ff;
+      --text-color: #1e3a8a;
+      --text-secondary: #475569;
+      --border-color: #bfdbfe;
+  }
+
+  &[data-appearance="dark"] {
+      --bg-color: #020617;
+      --card-bg: #0f172a;
+      --border-color: #1e293b;
+      --text-color: #f1f5f9;
+      --text-secondary: #94a3b8;
+  }
+}
+
+[data-theme='forest-moss'] {
+  --primary-color: #65a30d;
+  --primary-hover: #4d7c0f;
+
+  &[data-appearance="light"] {
+      --bg-color: #f7f9f7;
+      --text-color: #1a2e05;
+      --text-secondary: #525252;
+      --border-color: #dcfce7;
+  }
+
+  &[data-appearance="dark"] {
+      --bg-color: #0a0a0a;
+      --card-bg: #141c0a;
+      --border-color: #2d3a24;
+      --text-color: #ecfccb;
+      --text-secondary: #a3a3a3;
+  }
+}
+
+[data-theme='nord-arctic'] {
+  --primary-color: #88c0d0; // Nord Frost Blue
+  --primary-hover: #81a1c1;
+
+  &[data-appearance="light"] {
+      --bg-color: #eceff4;
+      --text-color: #2e3440;
+      --text-secondary: #4c566a;
+      --border-color: #d8dee9;
+  }
+
+  &[data-appearance="dark"] {
+      --bg-color: #2e3440;
+      --card-bg: #3b4252;
+      --border-color: #4c566a;
+      --text-color: #d8dee9;
+      --text-secondary: #a3be8c;
+  }
+}
+
+[data-theme='neon-nights'] {
+  --primary-color: #ff00ff; // Neon Pink
+  --primary-hover: #cc00cc;
+
+  &[data-appearance="light"] {
+      --bg-color: #fce7f3;
+      --text-color: #4c1d95;
+      --text-secondary: #7e22ce;
+      --border-color: #f5d0fe;
+  }
+
+  &[data-appearance="dark"] {
+      --bg-color: #0d0221;
+      --card-bg: #1a0b2e;
+      --border-color: #2d005d;
+      --text-color: #fdf4ff;
+      --text-secondary: #f0abfc;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-appearance]) {
+    --bg-color: #111827;
+    --text-color: #f9fafb;
+    --text-secondary: #9ca3af;
+    --border-color: #374151;
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --success-color: #34d399;
+    --error-color: #f87171;
+    --card-bg: #1f2937;
+    --button-secondary-bg: #374151;
+    --button-secondary-border: #4b5563;
+    --button-secondary-text: #e5e7eb;
+  }
+}
+
+a {
+  font-weight: 500;
+  color: var(--primary-color);
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+
+  a:hover {
+    color: #747bff;
+  }
+
+  button {
+    background-color: #f9f9f9;
+  }
+}
