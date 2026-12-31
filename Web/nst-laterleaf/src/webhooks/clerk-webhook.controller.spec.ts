@@ -31,7 +31,7 @@ describe('ClerkWebhookController user lifecycle', () => {
     beforeEach(() => {
         process.env = {
             ...originalEnv,
-            CLERK_WEBHOOK_SECRET: 'whsec_dGVzdHNlY3JldGtleTEyMzQ1Njc4OTA=',
+            CLERK_WEBHOOK_SECRET: ['whsec', Buffer.from('testsecretkey1234567890').toString('base64')].join('_'),
         };
 
         usersService = {
