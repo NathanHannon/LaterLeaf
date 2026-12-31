@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>LaterLeaf™ — Save it now. Finish it later.</title>
+        <meta name="description" content="Save links. Get AI summaries. Listen on the go.">
+        <meta name="theme-color" content="#111827">
+
+        <!-- Open Graph / Social Card -->
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="LaterLeaf — Save it now. Finish it later.">
+        <meta property="og:description" content="Save links. Get AI summaries. Listen on the go.">
+        <meta property="og:image" content="assets/og-image.png">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="LaterLeaf — Save it now. Finish it later.">
+        <meta name="twitter:description" content="Save links. Get AI summaries. Listen on the go.">
+        <meta name="twitter:image" content="assets/og-image.png">
+
+        <!-- Threads Verification Link -->
+        <link rel="me" href="https://www.threads.com/@laterleafhq" type="text/html" />
+
+        <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+        <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+        <link rel="manifest" href="assets/site.webmanifest">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap"
+            rel="stylesheet">
+
+        <style>
+            :root {
+                --bg-dark: #111827;
+                --brand-green: #22c55e;
+                --brand-green-light: #4ade80;
+            }
+
+            *, *::before, *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                position: relative;
+                background-color: var(--bg-dark);
+                color: #e5e7eb;
+                font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+                overflow-x: hidden;
+                -webkit-font-smoothing: antialiased;
+            }
+
+            ::selection {
+                background-color: rgba(34, 197, 94, 0.3);
+                color: #bbf7d0;
+            }
+
+            /* Subtle Grainy Texture */
+            .grainy-overlay::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: 50;
+                opacity: 0.04;
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            }
+
+            .mesh-gradient {
+                background: radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.15), transparent 50%),
+                    radial-gradient(circle at 80% 20%, rgba(17, 24, 39, 1), transparent 30%);
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+            }
+
+            .hero-main {
+                flex-grow: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1.5rem;
+            }
+
+            .hero-inner {
+                max-width: 36rem;
+                width: 100%;
+                text-align: center;
+                display: flex;
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .hero-brand {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+
+            .icon-tile {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 4rem;
+                height: 4rem;
+                border-radius: 1rem;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 0 30px rgba(34, 197, 94, 0.12);
+                margin-bottom: 0.5rem;
+            }
+
+            .icon-tile img {
+                width: 2.75rem;
+                height: 2.75rem;
+                object-fit: contain;
+                display: block;
+            }
+
+            .wordmark {
+                font-family: 'Instrument Serif', Georgia, serif;
+                font-size: 3rem;
+                font-weight: 400;
+                color: #ffffff;
+                letter-spacing: -0.025em;
+                line-height: 1;
+            }
+
+            .wordmark sup {
+                font-size: 1.25rem;
+                color: #6b7280;
+                vertical-align: super;
+                margin-left: 0.25rem;
+            }
+
+            .tagline {
+                font-size: 1.125rem;
+                color: #9ca3af;
+                font-weight: 300;
+                line-height: 1.6;
+                max-width: 24rem;
+                margin: 0 auto;
+            }
+
+            .features {
+                font-size: 0.875rem;
+                color: #9ca3af;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            }
+
+            .features .accent {
+                color: var(--brand-green-light);
+            }
+
+            .contact-wrap {
+                padding-top: 1rem;
+            }
+
+            .contact-link {
+                color: #9ca3af;
+                text-decoration: none;
+                font-size: 0.875rem;
+                border-bottom: 1px solid #374151;
+                padding-bottom: 0.25rem;
+                transition: color 0.15s ease, border-color 0.15s ease;
+            }
+
+            .contact-link:hover {
+                color: #ffffff;
+                border-bottom-color: #ffffff;
+            }
+
+            .site-footer {
+                width: 100%;
+                padding: 2rem;
+                text-align: center;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+                background: rgba(17, 24, 39, 0.5);
+                backdrop-filter: blur(4px);
+            }
+
+            .footer-inner {
+                font-size: 0.75rem;
+                color: #4b5563;
+                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: center;
+                max-width: 56rem;
+                margin: 0 auto;
+                gap: 1rem;
+            }
+
+            .footer-links {
+                display: flex;
+                align-items: center;
+                gap: 1.5rem;
+            }
+
+            .footer-links a {
+                color: inherit;
+                text-decoration: none;
+                transition: color 0.15s ease;
+            }
+
+            .footer-links a:hover {
+                color: #9ca3af;
+            }
+
+            .footer-divider {
+                color: #374151;
+            }
+
+            .footer-origin {
+                color: rgba(20, 83, 45, 0.65);
+            }
+
+            @media (min-width: 768px) {
+                .wordmark {
+                    font-size: 4.5rem;
+                }
+
+                .wordmark sup {
+                    font-size: 1.875rem;
+                }
+
+                .tagline {
+                    font-size: 1.25rem;
+                }
+
+                .footer-inner {
+                    flex-direction: row;
+                }
+            }
+        </style>
+    </head>
+
+    <body class="grainy-overlay">
+
+        <div class="mesh-gradient"></div>
+
+        <main class="hero-main">
+            <div class="hero-inner">
+
+                <div class="hero-brand">
+                    <div class="icon-tile">
+                        <img src="assets/logo.svg" alt="LaterLeaf Brand Icon">
+                    </div>
+
+                    <h1 class="wordmark">
+                        LaterLeaf<sup>TM</sup>
+                    </h1>
+
+                    <p class="tagline">
+                        Save it now. Finish it later.
+                    </p>
+                    <p class="features">
+                        Save links. <span class="accent">Get AI summaries.</span> Listen on the go.
+                    </p>
+                </div>
+
+                <div class="contact-wrap">
+                    <a href="mailto:hello@laterleaf.com" class="contact-link">
+                        Contact the Developer
+                    </a>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span>&copy; 2026 LaterLeaf. All Rights Reserved.</span>
+
+                <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <span class="footer-divider">|</span>
+                    <span class="footer-origin">EST. 2026 • CANADA</span>
+                </div>
+            </div>
+        </footer>
+
+    </body>
+
+</html>
