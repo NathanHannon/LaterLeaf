@@ -1,0 +1,224 @@
+.pricing-page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    color: var(--text-primary);
+}
+
+.pricing-header {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    p {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        max-width: 600px;
+    }
+}
+
+.pricing-cards-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: stretch; // Makes cards equal height
+    flex-wrap: wrap;
+    gap: 2rem;
+    width: 100%;
+}
+
+.pricing-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    position: relative;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    h2 {
+        font-size: 1.8rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .price-tag {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+    }
+
+    .card-description {
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+        min-height: 40px;
+    }
+
+    .features-list {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 2rem;
+        flex-grow: 1;
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+
+            .fa-check {
+                color: var(--accent-color);
+            }
+        }
+    }
+
+    .pricing-button {
+        width: 100%;
+        margin-top: auto; // Pushes button to the bottom
+        padding: 0.85rem 1.25rem;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--card-border, var(--border-color));
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        transition: opacity 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        &--primary {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: #fff;
+
+            &:hover:not(:disabled) {
+                opacity: 0.92;
+            }
+        }
+
+        &--secondary {
+            background: var(--background-secondary);
+            color: var(--text-color, var(--text-primary));
+
+            &:hover:not(:disabled) {
+                background: var(--background-tertiary);
+            }
+        }
+    }
+
+    .price-loading {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 1rem;
+    }
+
+    .pricing-inline-notice {
+        font-size: 0.84rem;
+        color: var(--text-color-secondary, var(--text-secondary));
+        background: var(--background-secondary);
+        border-radius: 8px;
+        padding: 0.65rem 0.85rem;
+        margin: 0 0 1rem;
+    }
+}
+
+.billing-interval-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem;
+    border-radius: 999px;
+    background: var(--background-secondary);
+    border: 1px solid var(--card-border, var(--border-color));
+    margin-bottom: 2.25rem;
+
+    .interval-option {
+        padding: 0.45rem 1.1rem;
+        border-radius: 999px;
+        border: none;
+        background: transparent;
+        color: var(--text-color-secondary, var(--text-secondary));
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &.is-active {
+            background: var(--primary-color);
+            color: #fff;
+        }
+    }
+}
+
+.pricing-card.pro {
+    border-color: var(--primary-color);
+    border-width: 2px;
+    transform: scale(1.05);
+
+    &:hover {
+        transform: scale(1.08);
+    }
+
+    .pro-badge {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, var(--primary-color) 0%, #9333ea 100%);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        box-shadow: 0 4px 10px rgba(var(--primary-color-rgb), 0.3);
+    }
+}
+
+.pricing-footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+
+    a {
+        color: var(--primary-color);
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

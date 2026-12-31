@@ -1,0 +1,177 @@
+.confirmation-dialog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 1rem;
+}
+
+.confirmation-dialog {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    max-width: 450px;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+
+    &.danger {
+        .dialog-icon {
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+        }
+
+        .confirm-button {
+            background: #f44336;
+
+            &:hover {
+                background: #d32f2f;
+            }
+        }
+    }
+
+    &.warning {
+        .dialog-icon {
+            background: rgba(255, 152, 0, 0.1);
+            color: #ff9800;
+        }
+
+        .confirm-button {
+            background: #ff9800;
+
+            &:hover {
+                background: #f57c00;
+            }
+        }
+    }
+
+    &.info {
+        .dialog-icon {
+            background: rgba(33, 150, 243, 0.1);
+            color: #2196f3;
+        }
+
+        .confirm-button {
+            background: #2196f3;
+
+            &:hover {
+                background: #1976d2;
+            }
+        }
+    }
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 1.5rem 1rem 1.5rem;
+    gap: 1rem;
+    position: relative;
+
+    .dialog-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    h3 {
+        margin: 0;
+        color: var(--text-color);
+        font-size: 1.25rem;
+        font-weight: 600;
+        flex: 1;
+    }
+
+    .close-button {
+        background: none;
+        border: none;
+        color: var(--text-color-secondary);
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 4px;
+        transition: all 0.2s;
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+
+        &:hover {
+            background: rgba(128, 128, 128, 0.1);
+            color: var(--text-color);
+        }
+    }
+}
+
+.dialog-content {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+
+    p {
+        margin: 0;
+        color: var(--text-color-secondary);
+        line-height: 1.5;
+        font-size: 0.95rem;
+    }
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem 1.5rem 1.5rem;
+    justify-content: flex-end;
+    border-top: 1px solid var(--card-border);
+
+    button {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        min-width: 80px;
+
+        &:focus {
+            outline: 2px solid rgba(33, 150, 243, 0.3);
+            outline-offset: 2px;
+        }
+    }
+
+    .cancel-button {
+        background: transparent;
+        color: var(--text-color);
+        border: 1px solid var(--card-border);
+
+        &:hover {
+            background: rgba(128, 128, 128, 0.1);
+            border-color: var(--text-color-secondary);
+        }
+    }
+
+    .confirm-button {
+        color: white;
+        font-weight: 600;
+
+        &:focus {
+            outline-color: rgba(244, 67, 54, 0.3);
+        }
+    }
+}
+// Native modal behavior supplies focus containment and restores the trigger on close.
+dialog.confirmation-dialog-overlay {
+    width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; color: inherit;
+    &:not([open]) { display: none; }
+    &::backdrop { background: transparent; }
+    .confirmation-dialog { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+    button:disabled { opacity: .55; cursor: wait; }
+    button:focus-visible { outline: 2px solid var(--text-color); outline-offset: 3px; }
+}

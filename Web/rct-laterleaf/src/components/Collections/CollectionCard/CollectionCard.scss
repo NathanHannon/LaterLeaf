@@ -1,0 +1,295 @@
+.animated-collection-card {
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    transition: box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.4s ease;
+    overflow: hidden;
+    cursor: pointer;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+
+    &:hover {
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        border-color: var(--primary-color-muted, rgba(15, 118, 110, 0.2));
+    }
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.card-title-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-grow: 1;
+    // Allow the title to wrap if it's very long
+    min-width: 0;
+}
+
+.card-emoji {
+    font-size: 24px;
+    line-height: 1;
+    // Prevent the emoji from shrinking
+    flex-shrink: 0;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-color); // Use correct theme text color
+    // Truncate long titles
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+// Ensure proper contrast in both themes
+[data-appearance='light'] .card-title {
+    color: #0f766e; // Dark teal for light mode
+}
+
+[data-appearance='dark'] .card-title {
+    color: #ffffff !important; // Force white text in dark mode
+}
+
+.card-menu {
+    position: relative;
+
+    .dropdown-trigger {
+        background: none;
+        border: none;
+        color: var(--text-color-secondary); // Use theme secondary text color
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 4px;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background: var(--card-bg);
+            color: var(--text-color); // Darker on hover
+        }
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: var(--card-bg); // Use theme background
+        border: 1px solid var(--card-border); // Use theme border
+        border-radius: 8px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        z-index: 1000;
+        min-width: 160px;
+        overflow: hidden;
+
+        button {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-color); // Use theme text color
+            transition: background-color 0.2s;
+
+            &:hover {
+                background: var(--background-color); // Use theme background for hover
+            }
+
+            &.delete-action {
+                color: #dc3545; // Keep red for delete action
+
+                &:hover {
+                    background: #f8d7da; // Keep red background for delete hover
+                }
+            }
+        }
+    }
+}
+
+.collection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.collection-info {
+    flex-grow: 1;
+    min-width: 0; // Prevents flex item from overflowing
+}
+
+.collection-title-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.collection-emoji {
+    font-size: 1.75rem; // ~28px
+    line-height: 1;
+}
+
+.collection-description {
+    font-size: 0.9rem;
+    color: var(--text-color-secondary); // Use theme secondary text color
+    margin: 0.5rem 0;
+}
+
+.article-count {
+    font-size: 0.85rem;
+    color: #666; // Back to black/dark gray since it has its own background
+    font-weight: 500;
+}
+
+// Ensure proper contrast for secondary text in both themes
+[data-appearance='light'] .collection-description {
+    color: #4b5563; // Neutral gray for light mode
+}
+
+[data-appearance='dark'] .collection-description {
+    color: #9ca3af !important; // Force light gray text in dark mode
+}
+
+// Explosion animation keyframes
+@keyframes explode-out {
+    0% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(var(--target-x), var(--target-y)) scale(1.2) rotate(var(--rotation));
+        opacity: 1;
+    }
+}
+
+@keyframes implode-in {
+    0% {
+        transform: translate(var(--target-x), var(--target-y)) scale(1.2) rotate(var(--rotation));
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 0.6;
+    }
+}
+
+// Animation classes applied during transitions
+.exploding {
+    .article-preview-card {
+        animation: explode-out 0.6s ease-out forwards;
+
+        &:nth-child(1) {
+            --target-x: -200px;
+            --target-y: -150px;
+            --rotation: -15deg;
+            animation-delay: 0s;
+        }
+
+        &:nth-child(2) {
+            --target-x: 0px;
+            --target-y: -180px;
+            --rotation: 5deg;
+            animation-delay: 0.1s;
+        }
+
+        &:nth-child(3) {
+            --target-x: 200px;
+            --target-y: -150px;
+            --rotation: 20deg;
+            animation-delay: 0.2s;
+        }
+
+        &:nth-child(4) {
+            --target-x: -180px;
+            --target-y: 0px;
+            --rotation: -25deg;
+            animation-delay: 0.15s;
+        }
+
+        &:nth-child(5) {
+            --target-x: 180px;
+            --target-y: 0px;
+            --rotation: 25deg;
+            animation-delay: 0.25s;
+        }
+
+        &:nth-child(6) {
+            --target-x: 0px;
+            --target-y: 150px;
+            --rotation: -10deg;
+            animation-delay: 0.3s;
+        }
+    }
+}
+
+.imploding {
+    .article-preview-card {
+        animation: implode-in 0.6s ease-in forwards;
+
+        &:nth-child(1) {
+            --target-x: -200px;
+            --target-y: -150px;
+            --rotation: -15deg;
+            animation-delay: 0.3s;
+        }
+
+        &:nth-child(2) {
+            --target-x: 0px;
+            --target-y: -180px;
+            --rotation: 5deg;
+            animation-delay: 0.25s;
+        }
+
+        &:nth-child(3) {
+            --target-x: 200px;
+            --target-y: -150px;
+            --rotation: 20deg;
+            animation-delay: 0.2s;
+        }
+
+        &:nth-child(4) {
+            --target-x: -180px;
+            --target-y: 0px;
+            --rotation: -25deg;
+            animation-delay: 0.15s;
+        }
+
+        &:nth-child(5) {
+            --target-x: 180px;
+            --target-y: 0px;
+            --rotation: 25deg;
+            animation-delay: 0.1s;
+        }
+
+        &:nth-child(6) {
+            --target-x: 0px;
+            --target-y: 150px;
+            --rotation: -10deg;
+            animation-delay: 0s;
+        }
+    }
+}
