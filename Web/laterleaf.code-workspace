@@ -1,13 +1,20 @@
 {
 	"folders": [
 		{
+			"name": "LaterLeaf (root)",
+			"path": ".."
+		},
+		{
 			"path": "nst-laterleaf"
+		},
+		{
+			"path": "rct-laterleaf"
 		},
 		{
 			"path": "laterleaf-browser-extension"
 		},
 		{
-			"path": "rct-laterleaf"
+			"path": "laterleaf-email-worker"
 		},
 		{
 			"path": "laterleaf-landing"
