@@ -1,0 +1,37 @@
+services:
+  backend:
+    build:
+      context: ./nst-laterleaf
+      dockerfile: Dockerfile
+    env_file:
+      - ./nst-laterleaf/.env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./rct-laterleaf
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+        VITE_API_URL_VERSION: ${VITE_API_URL_VERSION:-v1}
+        VITE_CLERK_PUBLISHABLE_KEY: ${VITE_CLERK_PUBLISHABLE_KEY}
+        VITE_REVENUECAT_WEB_API_KEY: ${VITE_REVENUECAT_WEB_API_KEY:-}
+        VITE_REVENUECAT_PRO_ENTITLEMENT_ID: ${VITE_REVENUECAT_PRO_ENTITLEMENT_ID:-pro}
+        VITE_TURNSTILE_SITE_KEY: ${VITE_TURNSTILE_SITE_KEY:-}
+        VITE_PUBLIC_POSTHOG_KEY: ${VITE_PUBLIC_POSTHOG_KEY:-}
+        VITE_PUBLIC_POSTHOG_HOST: ${VITE_PUBLIC_POSTHOG_HOST:-}
+        VITE_MCP_SKILL_URL: ${VITE_MCP_SKILL_URL:-}
+        VITE_NEWSLETTER_INBOX_ENABLED: ${VITE_NEWSLETTER_INBOX_ENABLED:-false}
+    environment:
+      BACKEND_URL: http://backend:3000
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

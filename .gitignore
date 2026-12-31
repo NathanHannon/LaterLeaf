@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.local
+.env.production
+.env.*.local
+.dev.vars
+
+# Certificates & keys
+Web/certs/
+*.pem
+*.key
+*.crt
+
+# Build & tool caches
+.wrangler/
+*.log
